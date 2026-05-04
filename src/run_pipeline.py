@@ -1,13 +1,3 @@
-"""
-===========================================================
-  RUN THE ENTIRE PIPELINE IN ONE GO
-  Taxi Trip Distance Prediction Challenge
-===========================================================
-
-Usage:
-    python run_pipeline.py
-"""
-
 import subprocess
 import sys
 import os

@@ -6,13 +6,10 @@ BASE_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_DIR  = os.path.join(BASE_DIR, 'outputs')
 FIGURES_DIR = os.path.join(OUTPUT_DIR, 'figures')
 
-# ── Load the cleaned training data ─────────────────────────────────────────────
 train = pd.read_csv(os.path.join(OUTPUT_DIR, 'train_clean.csv'))
 
 os.makedirs(FIGURES_DIR, exist_ok=True)
 
-# ── PLOT 1: How is trip distance distributed? ──────────────────────────────────
-# This shows us: are most trips short? long? or somewhere in the middle?
 plt.figure(figsize=(8, 4))
 plt.hist(train['trip_distance_miles'], bins=50, color='steelblue', edgecolor='white')
 plt.title('How far do taxis travel?')
@@ -23,8 +20,6 @@ plt.savefig(os.path.join(FIGURES_DIR, 'plot1_distance_distribution.png'))
 plt.close()
 print("Saved plot 1")
 
-# ── PLOT 2: Does the time of day affect trip distance? ─────────────────────────
-# Group all trips by hour, then take the average distance for each hour
 avg_by_hour = train.groupby('pickup_hour')['trip_distance_miles'].mean()
 
 plt.figure(figsize=(10, 4))
@@ -39,8 +34,6 @@ plt.savefig(os.path.join(FIGURES_DIR, 'plot2_distance_by_hour.png'))
 plt.close()
 print("Saved plot 2")
 
-# ── PLOT 3: Haversine distance vs actual trip distance ─────────────────────────
-# This is very useful — we want to see if haversine_miles is a good predictor
 plt.figure(figsize=(6, 6))
 plt.scatter(train['haversine_miles'], train['trip_distance_miles'],
             alpha=0.1, s=5, color='purple')
@@ -52,7 +45,6 @@ plt.savefig(os.path.join(FIGURES_DIR, 'plot3_haversine_vs_actual.png'))
 plt.close()
 print("Saved plot 3")
 
-# ── PLOT 4: Distance by traffic level ─────────────────────────────────────────
 avg_by_traffic = train.groupby('traffic')['trip_distance_miles'].mean()
 
 plt.figure(figsize=(6, 4))
